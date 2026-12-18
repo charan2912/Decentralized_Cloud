@@ -1,0 +1,11 @@
+﻿# System Requirements for Replication
+Node.js (v18.0.0 or higher)
+npm (v9.0.0 or higher)
+
+# External Services Required
+Pinata IPFS Account (Free Tier)
+Ethereum Sepolia RPC (e.g. Infura or Alchemy)
+MetaMask Browser Extension (for SIWE testing)
+Google Cloud Console Account (for Google OAuth 2.0)
+GitHub Developer Account (for GitHub OAuth 2.0)
+Gmail Account with App Passwords enabled (for SMTP notifications)

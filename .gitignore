@@ -1,0 +1,97 @@
+﻿# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Next.js / React
+.next/
+dist/
+out/
+build/
+
+# Hardhat
+cache/
+artifacts/
+typechain-types/
+coverage/
+.gas-snapshot
+ignition/deployments/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Databases & local telemetry
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.ndjson
+
+# Private keys & certs
+*.pem
+*.key
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+~$*
+*.bak
+
+# Agent / Memory Bank / local notes
+_MemoryBank/
+.agents/
+.claude/
+.impeccable/
+graphify-out/
+CLAUDE.md
+README_old.md
+ARTIFACT_README.md
+STATE_TRANSITION_DIAGRAM.md
+
+# Research Paper, Reviews, BibTeX & LaTeX (DO NOT COMMIT)
+*.tex
+*.pdf
+*.docx
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.bib
+*.drawio
+benchmark/
+figures/
+data/
+downloads/
+journal-paper-draft.md
+peer_review_*.md
+*PEER_REVIEW*.md
+LATEX_PAPER_REVIEW_*.md
+audit_full_verified.json
+audit_results.json
+records_summary.json
+scripts/clean_references.json
+scripts/check_word_com.ps1
+scripts/analysis/icbc_*.json
+
+# Python scripts (Research scratchpad - DO NOT COMMIT)
+*.py
+!requirements.txt
+
+# Temporary / Temp files
+*.txt
+!requirements.txt
+notes.md
+empirical_results.json
+state-transistion-decentralized.json
+anonymous_artifact/

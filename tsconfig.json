@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "lib": ["es2023"],
+    "module": "node20",
+    "target": "es2023",
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "types": ["node"],
+    "verbatimModuleSyntax": true
+  },
+  "include": ["hardhat.config.ts", "test/**/*.ts", "scripts/**/*.ts", "ignition/**/*.ts"],
+  "exclude": ["frontend", "prototype", "node_modules"]
+}

@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   THE CERTIFIED LEDGER — Dual-Theme Design System
+   Light: Archival Paper & Ledger Ink
+   Dark:  Deep Vault & Vermilion/Brass Accent
+   ═══════════════════════════════════════════════════════════ */
+
+:root,
+:root[data-theme="dark"] {
+  /* ── Vault Dark Mode ── */
+  --bg-base: #0b0c09;        /* Deep Ledger Ink */
+  --bg-surface: #141611;      /* Charcoal Vault Plate */
+  --bg-elevated: #1d2019;     /* Machined Slate */
+  --border-subtle: #282c22;   /* Engraved Grooves */
+  --text-primary: #ebf0e4;    /* Crisp Ledger White */
+  --text-muted: #8e9484;      /* Tactile Metallic Gray */
+  --accent-seal: #e0523d;     /* Vermilion Seal — Anchored/Verified */
+  --accent-brass: #e0a83c;    /* Machined Brass — Queued/Pending */
+  --accent-mono: #4e8e7a;     /* Audit Emerald — CIDs/gas/blocks */
+  --seal-soft: rgba(224, 82, 61, 0.12);
+  --brass-soft: rgba(224, 168, 60, 0.12);
+  --mono-soft: rgba(78, 142, 122, 0.12);
+}
+
+:root[data-theme="light"] {
+  /* ── Archival Paper Light Mode ── */
+  --bg-base: #f4f2eb;         /* Warm Archival Paper */
+  --bg-surface: #eae6dd;       /* Pressed Parchment */
+  --bg-elevated: #faf8f3;      /* Crisp Ivory */
+  --border-subtle: #d8d2c4;    /* Muted Graphite */
+  --text-primary: #181a14;     /* Deep Indian Ink */
+  --text-muted: #626658;       /* Aged Slate */
+  --accent-seal: #cc3b28;      /* Crimson Wax Seal */
+  --accent-brass: #b8861e;     /* Burnished Gold */
+  --accent-mono: #2d5a4c;      /* Archival Green */
+  --seal-soft: rgba(204, 59, 40, 0.10);
+  --brass-soft: rgba(184, 134, 30, 0.12);
+  --mono-soft: rgba(45, 90, 76, 0.10);
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+}
+
+/* ── Base ── */
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+.font-display { font-family: var(--font-display), sans-serif; }
+.font-mono-data { font-family: var(--font-mono-data), monospace; }
+
+/* ── Utility surfaces ── */
+.bg-base { background: var(--bg-base); }
+.bg-surface { background: var(--bg-surface); }
+.bg-elevated { background: var(--bg-elevated); }
+.text-primary { color: var(--text-primary); }
+.text-muted { color: var(--text-muted); }
+.border-ledger { border-color: var(--border-subtle); }
+
+/* ── Ledger grid (registry lines) ── */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.5;
+}
+
+/* ── Ledger card (machined/engraved panel) ── */
+.ledger-card {
+  background: linear-gradient(180deg, var(--bg-elevated), var(--bg-surface));
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+:root[data-theme="light"] .ledger-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 20px rgba(24, 26, 20, 0.06);
+}
+
+/* ── Ledger block (the signature element) ── */
+.ledger-block {
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, var(--bg-elevated), var(--bg-surface));
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.ledger-block.sealed { border-color: var(--accent-seal); }
+.ledger-block.pending { border-color: var(--accent-brass); }
+.ledger-block.audit { border-color: var(--accent-mono); }
+
+/* ── Vermilion seal text ── */
+.seal-text {
+  color: var(--accent-seal);
+}
+
+/* ── Registry hairline ── */
+.registry-line { height: 1px; background: linear-gradient(90deg, var(--border-subtle), transparent); }
+
+/* ── Monospace data chip ── */
+.data-chip {
+  font-family: var(--font-mono-data), monospace;
+  background: var(--mono-soft);
+  border: 1px solid var(--accent-mono);
+  color: var(--accent-mono);
+  border-radius: 4px;
+}
+
+/* ── Icons color inherit ── */
+.lucide { stroke: currentColor; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ── Animations ── */
+.animate-fadeIn { animation: fadeIn 0.5s ease-out both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.animate-slideUp { animation: slideUp 0.4s ease-out both; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.animate-stamp { animation: stamp 0.55s cubic-bezier(0.2, 1.4, 0.3, 1) both; }
+@keyframes stamp { from { transform: scale(1.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.pulse-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
